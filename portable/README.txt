@@ -1,7 +1,7 @@
 Bode_ai_chat 便携版（Windows x64）
 ================================
 
-Bode 是由 BS(Blocksoft) 研发的 35.66M 参数语言模型，纯 CPU 从零训练。
+Bode_ai_chat 是由 BS(Blocksoft) 研发的 24.83M 参数中文对话语言模型，纯 CPU 从零训练。
 本便携包不需要安装 Python / PyTorch，不需要联网，解压即用。
 
 一、运行
@@ -20,21 +20,21 @@ Bode 是由 BS(Blocksoft) 研发的 35.66M 参数语言模型，纯 CPU 从零�
 --------------
 - 命中内置 115 条问答库（身份、年龄、人设、别名问法、算术）：秒回，答案准确
 - "给我讲个故事吧" 或 "从前……"：用模型续写 TinyStories 风格的故事
-- 其它任意问题：交给 35M 模型自由回答（配合 问：… 答： 格式）
-  注意：35M 参数太小，开放知识题经常答非所问，这是模型能力上限。
+- 其它任意问题：交给 24.83M 模型自由回答（配合 问：… 答： 格式）
+  注意：24M 参数太小，开放知识题经常答非所问，这是模型能力上限。
 
 三、文件说明
 ------------
 bode.bat                  双击启动
 bode.ps1                  对话脚本（检索问答库 + 调用模型 + 故事模式）
 qa.json                   115 条问答库
-Bode_ai_chat-Q4_K_M.gguf      量化模型（推荐，21.7 MB）
+Bode_ai_chat-f16.gguf     f16 模型（本包自带，48 MB）
 llama-completion.exe      llama.cpp 推理程序（b7600，CPU）
 *.dll                     llama.cpp 运行库（含多种 CPU 指令集版本，自动选择）
 LICENSE-*                 llama.cpp 所带第三方库的许可
 
-想用更高精度：把 Bode_ai_chat-Q8_0.gguf 或 Bode_ai_chat-f16.gguf 放到本目录，
-并把原 Q4 文件移走（脚本按 Q4 -> Q8_0 -> f16 顺序自动选择）。
+想用更高精度：把 Bode_ai_chat-Q8_0.gguf 放到本目录，脚本会按 Q4_K_M -> Q8_0 -> f16
+顺序自动选择（本包只有 f16 时会直接使用 f16）。
 
 四、手动用 llama.cpp 调用（不经脚本）
 -------------------------------------
@@ -44,7 +44,7 @@ LICENSE-*                 llama.cpp 所带第三方库的许可
    注意 "答：" 后面换行要有；不要用聊天模板（ChatML/[INST] 等）。
 
 2) 运行：
-     llama-completion.exe -m Bode_ai_chat-Q4_K_M.gguf -f prompt.txt -n 40 -t 4 --temp 0.3 --top-k 40 --no-display-prompt
+     llama-completion.exe -m Bode_ai_chat-f16.gguf -f prompt.txt -n 40 -t 4 --temp 0.3 --top-k 40 --no-display-prompt
    输出：我叫Bode。
 
 故事：
@@ -53,13 +53,12 @@ LICENSE-*                 llama.cpp 所带第三方库的许可
 五、模型信息
 ------------
 架构   Llama 同构：RMSNorm + RoPE + SwiGLU + tied embeddings
-规格   12 层 / 8 头 / d_model 512 / FFN 1024 / 上下文 1024 / 词表 8192
-参数   35.66M
-训练   41.97M tokens，5000 步预训练 + 3 轮 Bode 专项强化，纯 CPU
-量化   Q4_K_M 21.7 MB（本包）；Q8_0 36.5 MB；f16 68.4 MB
+规格   12 层 / 6 头 / d_model 384 / FFN 1056 / 上下文 512 / 词表 8192
+参数   24.83M（总参数）
+训练   91.89M tokens 语料，Stage1 6000 步 + Stage2 至 step 6400，纯 CPU
+量化   f16 50 MB（本包）；Q8_0 26.8 MB
 
-GitHub:  https://github.com/BS-O/Bode_ai
-GitCode: https://gitcode.com/blocksoft/Bode_ai
-主页:    https://bs-o.github.io/Bode_ai/
+GitHub:  https://github.com/BS-O/Bode_ai_chat
+GitCode: https://gitcode.com/blocksoft/Bode_ai_chat
 
 MIT License (c) 2026 BS (Blocksoft)
