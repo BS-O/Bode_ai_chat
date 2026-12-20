@@ -1,0 +1,8 @@
+# weights / binaries are delivery artifacts, not repo content
+*.gguf
+portable/*.dll
+portable/*.exe
+*.zip
+__pycache__/
+*.pyc
+prompt_test.txt
